@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E — 3D and game art portfolio</title>
+<meta name="theme-color" content="#060606">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060606;--panel:#0e0e10;--line:#26262b;--text:#ececec;--mute:#8b8b94;--accent:#7b8fb2;--accent-ink:#060606;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f4f1;--panel:#fff;--line:#d8d8d2;--text:#111;--mute:#5d5d66;--accent:#3f5578;--accent-ink:#ffffff;color-scheme:light}}
+:root[data-theme="dark"]{--bg:#060606;--panel:#0e0e10;--line:#26262b;--text:#ececec;--mute:#8b8b94;--accent:#7b8fb2;--accent-ink:#060606}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Chakra Petch",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.logo b{background:var(--accent);color:var(--accent-ink);padding:2px 9px;clip-path:polygon(0 0,100% 0,100% 70%,82% 100%,0 100%)}
+nav{display:flex;gap:22px;overflow-x:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;white-space:nowrap}
+nav a:hover{color:var(--text)}
+.hero{padding:88px 0 56px;border-bottom:1px solid var(--line)}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);padding:4px 12px;color:var(--mute);font-size:14px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+h1{font-size:clamp(40px,8vw,84px);line-height:1;margin:22px 0 18px;letter-spacing:-.01em;font-weight:700}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{max-width:56ch;color:var(--mute);font-size:18px}
+.lead strong{color:var(--text);font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+.btn{display:inline-block;padding:12px 22px;text-decoration:none;font-weight:600;border:1px solid var(--line);clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,40px);margin:0 0 8px;line-height:1.15}
+.sub{color:var(--mute);margin:0 0 32px;max-width:60ch}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));border:1px solid var(--line);background:var(--panel)}
+.spec div{padding:18px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.spec dt{color:var(--mute);font-size:14px}
+.spec dd{margin:2px 0 0;font-size:20px;font-weight:600}
+.spec dd small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:200px 1fr;gap:12px 28px;padding:20px 0;border-bottom:1px solid var(--line)}
+.row b{font-size:18px}.row b span{display:block;color:var(--accent);font-size:14px;font-weight:500}
+.row p{margin:0;color:var(--mute);max-width:62ch}
+.slides{border:1px solid var(--line);background:var(--panel)}
+.shot{aspect-ratio:16/7;display:grid;place-items:center;border-bottom:1px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 60%,transparent) 14px 15px);color:var(--mute);font-size:14px;position:relative}
+.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot em{font-style:normal}
+.info{padding:22px 24px}
+.info h3{margin:0 0 6px;font-size:24px}.info p{margin:0 0 14px;color:var(--mute);max-width:64ch}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);padding:2px 10px;font-size:14px}
+.wip{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:1px 10px;font-size:13px;margin-bottom:10px}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--mute)}
+.ctl button{width:42px;height:42px;background:none;border:1px solid var(--line);color:var(--text);font:inherit;font-size:20px;cursor:pointer}
+.ctl button:hover{border-color:var(--accent);color:var(--accent)}
+footer{padding:44px 0 60px;color:var(--mute);font-size:14px}
+footer .cols{display:flex;gap:48px;flex-wrap:wrap;margin-bottom:28px}
+footer h4{margin:0 0 8px;color:var(--text);font-size:15px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{text-decoration:none}footer a:hover{color:var(--accent)}
+@media (max-width:680px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#top"><b>E</b>Portfolio</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <span class="badge"><i></i>Seeking a game development or 3D art internship</span>
+  <h1>Worlds built in <em>Unreal Engine and Blender</em></h1>
+  <p class="lead">I’m a <strong>3D and game development student</strong>. I model and texture in Blender, then build playable levels and scenes in Unreal Engine.</p>
+  <div class="cta"><a class="btn main" href="#work">See the work</a><a class="btn" href="mailto:eduardorrez@gmail.com">Get in touch</a></div>
+</div></div>
+
+<section id="about"><div class="wrap">
+  <h2>At a glance</h2>
+  <p class="sub">The short version, for anyone skimming.</p>
+  <dl class="spec">
+    <div><dt>Looking for</dt><dd>Game or 3D internship<small>art, level design or tech art</small></dd></div>
+    <div><dt>Engine</dt><dd>Unreal Engine<small>Blueprints, level building</small></dd></div>
+    <div><dt>3D software</dt><dd>Blender<small>modeling, UVs, texturing</small></dd></div>
+    <div><dt>Based in</dt><dd>Queens, New York<small>remote friendly</small></dd></div>
+  </dl>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>What I make</h2>
+  <p class="sub">From the first model to the playable scene.</p>
+  <div class="rows">
+    <div class="row"><b>Modeling<span>In Blender</span></b><p>Props and environments with clean topology, tidy UVs and sensible polygon counts for real-time use.</p></div>
+    <div class="row"><b>Materials<span>Stylized, non-PBR</span></b><p>Stylized materials built from flat colors, vertex colors and textures rather than realistic PBR, set up in Blender and Unreal to keep a consistent look across a scene.</p></div>
+    <div class="row"><b>Levels<span>In Unreal</span></b><p>Blockouts, lighting and playable scenes, with Blueprints for the interactions.</p></div>
+    <div class="row"><b>Pipeline<span>Blender to Unreal</span></b><p>Clean exports with correct scale and naming, so assets drop into a level without needing fixes.</p></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Work in progress</h2>
+  <p class="sub">Where each project stands and what came from a template.</p>
+  <div class="slides">
+    <div class="shot" id="shot" role="img" aria-label="Project media placeholder"><em id="ph">Screenshot or clip goes here</em></div>
+    <div class="info">
+      <span class="wip" id="ps"></span><h3 id="pt"></h3>
+      <p id="pd"></p>
+      <ul class="tags" id="pg"></ul>
+      <div class="ctl"><button id="prev" aria-label="Previous project">‹</button><button id="next" aria-label="Next project">›</button><span id="pn"></span></div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer id="contact"><div class="wrap">
+  <div class="cols">
+    <div><h4>Contact</h4><ul><li><a href="mailto:eduardorrez@gmail.com">eduardorrez@gmail.com</a></li></ul></div>
+  </div>
+  © 2026 E.
+</div></footer>
+
+<script>
+(function(){
+  function pad(n){return n<10?"0"+n:""+n}
+
+
+  var P=[
+    {t:"First-person game",s:"Work in progress · Blueprints",m:"Showcase/live-port-video.mp4",a:"",d:"A first-person survival horror game in Unreal Engine 5, built with Blueprints within an extremely early stage. 12/2026 presented some ideas behind the player camera and it's dark atmosphere. Sometime in the next quarter I'd like to make it a bit more visceral as more systems are implemented. ",g:["Unreal Engine 5","Blueprints","Level design"]},
+    {t:"Environment scene",s:"Work in progress · Blockout",m:"Showcase/isometric_osm.png",a:"",d:"A city background environment modeled in Blender for Unreal Engine. The approach led from multiple inspirations but mainly a low poly but uniquely dense setting is what I am trying to approach. Paired with how the current player camera functions i hope to build a narrative between the two.",g:["Blender","Unreal Engine","Modeling"]}
+  ],i=0;
+  function show(){
+    var p=P[i],n=pad(i+1),tot="0"+P.length;
+    document.getElementById("pt").textContent=p.t;
+    document.getElementById("pd").textContent=p.d;
+    document.getElementById("ps").textContent=p.s;
+    var sh=document.getElementById("shot"),old=sh.querySelector("img,video"),ph=document.getElementById("ph");
+    if(old)old.remove();
+    ph.hidden=!!p.m;
+    sh.setAttribute("aria-label",p.a||"Project media placeholder");
+    if(p.m){
+      var isV=/\.(mp4|webm)$/i.test(p.m),el=document.createElement(isV?"video":"img");
+      el.src=p.m;
+      if(isV){el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true;el.controls=true}else{el.alt=""}
+      el.onerror=function(){el.remove();ph.hidden=false};
+      sh.insertBefore(el,sh.firstChild);
+    }
+    document.getElementById("pn").textContent=n+" / "+tot;
+    var ul=document.getElementById("pg");ul.innerHTML="";
+    p.g.forEach(function(g){var li=document.createElement("li");li.textContent=g;ul.appendChild(li)});
+  }
+  document.getElementById("prev").onclick=function(){i=(i+P.length-1)%P.length;show()};
+  document.getElementById("next").onclick=function(){i=(i+1)%P.length;show()};
+  show();
+})();
+</script>
+</body>
+</html>
